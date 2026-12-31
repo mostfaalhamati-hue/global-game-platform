@@ -1,5 +1,6 @@
 {
   "name": "telegram-game-platform",
+<<<<<<< HEAD
   "version": "2.1.0",
   "private": true,
   "type": "module",
@@ -7,10 +8,21 @@
   "scripts": {
     "start": "node server/server.js",
     "check": "node --check server/server.js && node --check public/admin/admin.js && node --check public/admin/rewards.js && node --check public/game/sound-enhancer.js"
+=======
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js"
+>>>>>>> 8ebf292afd62a26636bc37555def995c60218658
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0",
     "compression": "^1.8.1",
     "express": "^5.1.0"
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 8ebf292afd62a26636bc37555def995c60218658

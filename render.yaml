@@ -5,10 +5,14 @@ services:
     plan: free
     buildCommand: npm install
     startCommand: npm start
+<<<<<<< HEAD
     healthCheckPath: /healthz
     envVars:
       - key: NODE_VERSION
         value: 20
+=======
+    envVars:
+>>>>>>> 8ebf292afd62a26636bc37555def995c60218658
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
