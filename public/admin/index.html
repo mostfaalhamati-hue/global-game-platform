@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة اللعبة</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1020;color:#f4f5fb;font-family:Tahoma,Arial}header{padding:18px;background:#171d35;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}main{max-width:1100px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#171d35;border:1px solid #303a60;border-radius:16px;padding:16px}input,textarea,button{font:inherit;border-radius:9px;padding:10px;border:1px solid #485477;background:#0d1429;color:white;width:100%;margin:5px 0}button{background:#e9b93c;color:#241600;font-weight:bold;cursor:pointer}.muted{color:#aab4d1;font-size:13px}.row{display:flex;gap:8px}.row>*{flex:1}.item{padding:10px;border-bottom:1px solid #303a60}.danger{background:#a52c45;color:white}.ok{color:#8ce5b0}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<header><div><b>🛠️ لوحة إدارة اللعبة</b><div class="muted">المحتوى والمراحل والإعدادات</div></div><div id="status">بانتظار تسجيل الدخول عبر Telegram</div></header>
+<main>
+<section class="card"><h2>ربط الإدارة</h2><p class="muted">افتح هذه الصفحة من زر لوحة الإدارة داخل بوت Telegram، أو داخل Telegram Web App. لا تضع رمز البوت أو مفتاح الخدمة في المتصفح.</p><button id="login">التحقق من جلسة Telegram</button><div id="authmsg" class="muted"></div></section>
+<div id="panel" hidden>
+<div class="grid">
+<section class="card"><h2>إعدادات عامة</h2><label>اسم اللعبة</label><input id="gameName" placeholder="اسم اللعبة"><label>وصف اللعبة</label><textarea id="gameDesc"></textarea><label>رابط الشعار/الصورة</label><input id="logo" placeholder="https://..."><label>تفعيل الصوت</label><select id="sound"><option value="true">مفعّل</option><option value="false">متوقف</option></select><button id="saveConfig">حفظ الإعدادات</button></section>
+<section class="card"><h2>إضافة مرحلة</h2><label>رقم المرحلة</label><input id="stageNo" type="number" min="1"><label>اسم المرحلة</label><input id="stageName"><label>اسم الزعيم</label><input id="boss"><label>رابط صورة المرحلة</label><input id="stageImage"><label>المكافأة</label><input id="reward" type="number" value="100"><button id="addStage">إضافة المرحلة</button></section>
+<section class="card"><h2>إضافة/تحديث أصل بصري أو صوتي</h2><label>المفتاح (مثلاً boss_hit أو logo)</label><input id="assetKey"><label>النوع</label><select id="assetType"><option>image</option><option>audio</option><option>video</option><option>other</option></select><label>الرابط</label><input id="assetUrl"><button id="saveAsset">حفظ الأصل</button><p class="muted">ارفع الملفات إلى تخزين متوافق (مثل Supabase Storage) ثم ضع الرابط هنا.</p></section>
+</div>
+<section class="card"><h2>المراحل الحالية</h2><div id="stages" class="muted">لم يتم التحميل.</div></section>
+<section class="card"><h2>الأصول الحالية</h2><div id="assets" class="muted">لم يتم التحميل.</div></section>
+<section class="card"><h2>حالة التكامل</h2><p class="muted">هذه اللوحة تحفظ الإعدادات والمراحل والأصول في قاعدة البيانات. ربط هذه القيم بمنطق اللعبة الأصلية يتطلب تعديل مصدر React الأصلي؛ الملف المرفق وحده عبارة عن بناء مجمّع ولا يحتوي ملفات المصدر المفصولة.</p></section>
+<section class="card"><h2>مكتبة الهتافات باللهجات</h2><p class="muted">ارفع تسجيلات بشرية أصلية إلى Supabase Storage ثم ضع رابط الملف هنا. اجعل كل تسجيل قصيراً وواضحاً، واحصل على موافقة صاحبه قبل النشر.</p><div class="grid">
+<div><label>اسم الهتاف</label><input id="voiceTitle" placeholder="هتاف الفوز اليمني"></div>
+<div><label>نص العبارة</label><input id="voicePhrase" placeholder="يا سلام عليك! ورّهم اللعب الصح!"></div>
+<div><label>رابط ملف الصوت</label><input id="voiceUrl" placeholder="https://.../shout.mp3"></div>
+<div><label>رمز البلد</label><input id="voiceCountry" placeholder="YE"></div>
+<div><label>اسم البلد</label><input id="voiceCountryName" placeholder="اليمن"></div>
+<div><label>المحافظة / المنطقة</label><input id="voiceRegion" placeholder="صنعاء"></div>
+<div><label>اللهجة</label><input id="voiceDialect" placeholder="صنعاني"></div>
+<div><label>متى يعمل؟</label><select id="voiceTrigger"><option value="victory">فوز</option><option value="hype">حماس</option><option value="start">بداية الجولة</option><option value="leader">المتصدر</option><option value="league">الدوري</option><option value="loss">الخسارة</option><option value="reward">المكافأة</option><option value="general">عام</option></select></div></div><button id="addVoice">إضافة الهتاف</button><div id="voices" class="muted"></div></section>
+<section class="card"><h2>إدارة الدوريات والتحديات</h2><p class="muted">أنشئ دورياً عالمياً أو بين الدول أو بين المحافظات. ترتيب النقاط التلقائي يحتاج لاحقاً ربط أحداث اللعب الموثقة بنظام النتائج الخادمي.</p><div class="grid">
+<div><label>اسم الدوري</label><input id="leagueName" placeholder="دوري أبطال المحافظات"></div>
+<div><label>النطاق</label><select id="leagueScope"><option value="global">عالمي</option><option value="country">بين الدول</option><option value="region">بين المحافظات</option></select></div>
+<div><label>رمز البلد (إن وجد)</label><input id="leagueCountry" placeholder="YE"></div>
+<div><label>المحافظة (إن وجد)</label><input id="leagueRegion" placeholder="صنعاء"></div>
+<div><label>بداية الدوري</label><input id="leagueStart" type="datetime-local"></div>
+<div><label>نهاية الدوري</label><input id="leagueEnd" type="datetime-local"></div>
+<div><label>الحالة</label><select id="leagueStatus"><option value="draft">مسودة</option><option value="scheduled">مجدول</option><option value="live">مباشر</option><option value="finished">منتهٍ</option><option value="cancelled">ملغي</option></select></div>
+<div><label>وصف الجوائز</label><input id="leaguePrize" placeholder="شارة البطل + نقاط خبرة"></div></div><label>وصف الدوري</label><textarea id="leagueDesc"></textarea><button id="addLeague">إنشاء الدوري</button><div id="leagues" class="muted"></div></section>
+<section class="card" id="rewardManager"><h2>إدارة المكافآت والعملات</h2>
+<div class="grid">
+<div><label>مفتاح المكافأة</label><input id="rewardKey" placeholder="daily_bonus"></div>
+<div><label>اسم المكافأة</label><input id="rewardTitle" placeholder="مكافأة يومية"></div>
+<div><label>النوع</label><select id="rewardType"><option value="coin">عملة داخل اللعبة</option><option value="xp">خبرة</option><option value="item">عنصر</option><option value="ticket">تذكرة</option></select></div>
+<div><label>الكمية</label><input id="rewardAmount" type="number" min="0" value="10"></div>
+<div><label>احتمال الحصول (0 إلى 1)</label><input id="rewardProbability" type="number" min="0" max="1" step="0.01" value="1"></div>
+<div><label>سبب الاستحقاق</label><select id="rewardTrigger"><option value="level_complete">إكمال مرحلة</option><option value="daily_login">دخول يومي</option><option value="achievement">إنجاز</option><option value="admin">من الإدارة</option></select></div>
+<div><label>رابط صورة المكافأة</label><input id="rewardImage"></div><div><label>رابط صوت المكافأة</label><input id="rewardSound"></div>
+</div><button id="addReward">حفظ المكافأة</button><div id="rewards" class="muted"></div></section>
+</div></main>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script src="./admin.js"></script><script src="./rewards.js"></script></body></html>

@@ -1,0 +1,7 @@
+name = "telegram-game-platform"
+main = "worker/index.js"
+compatibility_date = "2026-12-31"
+assets = { directory = "./public", binding = "ASSETS" }
+
+[vars]
+# ضع معرفات مشرفي Telegram مفصولة بفواصل في Secrets/vars.
