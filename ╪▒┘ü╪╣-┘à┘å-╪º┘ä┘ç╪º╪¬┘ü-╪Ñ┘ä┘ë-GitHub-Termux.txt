@@ -1,0 +1,38 @@
+طريقة رفع المشروع من هاتف Android بدون رفع المجلدات يدوياً
+
+1) ثبّت Termux من F-Droid الرسمي: https://f-droid.org/packages/com.termux/
+2) افتح Termux ونفّذ:
+   termux-setup-storage
+   pkg update -y && pkg upgrade -y
+   pkg install git -y
+3) فك ضغط ZIP بواسطة ZArchiver داخل مجلد Download. يجب أن يكون المسار:
+   Download/game-platform-pro
+   ويحتوي مباشرة على package.json و public و server و supabase.
+4) في Termux نفّذ (إذا فككت الضغط في Download):
+   cd ~/storage/shared/Download/game-platform-pro
+   ls
+   git init
+   git add .
+   git status
+   git commit -m "Initial game platform upload"
+   git branch -M main
+5) أنشئ مستودعاً فارغاً في https://github.com/new باسم global-game-platform.
+   لا تختر Add README ولا .gitignore ولا License؛ اتركه فارغاً.
+6) اربط المستودع (استبدل USER باسم حساب GitHub):
+   git remote add origin https://github.com/USER/global-game-platform.git
+   git push -u origin main
+7) عند طلب Username اكتب اسم مستخدم GitHub.
+   عند طلب Password لا تكتب كلمة مرور حساب GitHub؛ الصق Personal Access Token.
+   أنشئه من GitHub: Settings > Developer settings > Personal access tokens > Fine-grained tokens.
+   اختر المستودع global-game-platform فقط، وامنح Contents: Read and write.
+   لا ترسل الرمز لأي شخص ولا تضعه داخل ملفات المشروع.
+
+إذا قال git إن remote origin موجود:
+   git remote set-url origin https://github.com/USER/global-game-platform.git
+   git push -u origin main
+
+إذا قال إن لا يوجد شيء للـ commit:
+   git status
+   وتأكد أنك داخل المجلد الصحيح وأن الملفات ظهرت عند تنفيذ ls.
+
+مهم: لا ترفع ملف .env ولا أي مفاتيح سرية. ملف .gitignore يمنع إضافتها بالخطأ.
