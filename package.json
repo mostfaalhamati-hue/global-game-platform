@@ -1,12 +1,14 @@
 {
   "name": "telegram-game-platform",
-  "version": "2.2.0",
+  "version": "2.5.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server/server.js",
-    "check": "node --check server/server.js && node --check worker/index.js && node --check public/admin/admin.js && node --check public/admin/rewards.js && node --check public/game/sound-enhancer.js",
+    "check": "node --check server/server.js && node --check worker/index.js && node --check public/admin/admin.js && node --check public/admin/owner.js && node --check public/admin/rewards.js && node --check public/game/sound-enhancer.js && node --check public/game/platform-bridge.js && node --check public/game/platform-bridge.js",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
@@ -14,5 +16,7 @@
     "compression": "^1.8.1",
     "express": "^5.1.0"
   },
-  "devDependencies": { "wrangler": "^4.0.0" }
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
 }
